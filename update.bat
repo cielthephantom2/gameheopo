@@ -3,7 +3,7 @@ setlocal
 set "GH_UPDATE_FILE=%~f0"
 set "GH_UPDATE_QUIET=%~1"
 (
-  powershell.exe -NoLogo -NoProfile -Command "$s=[IO.File]::ReadAllText($env:GH_UPDATE_FILE); & ([ScriptBlock]::Create(($s -split '(?m)^# POWERSHELL START\r?\n',2)[1]))"
+  powershell.exe -NoLogo -NoProfile -Command "$s=[IO.File]::ReadAllText($env:GH_UPDATE_FILE); & ([ScriptBlock]::Create(($s -split '(?m)^# POWERSHELL START\r?\n',2)[1])); exit $LASTEXITCODE"
   if errorlevel 1 (
     if /i not "%GH_UPDATE_QUIET%"=="/quiet" pause
     exit /b 1
@@ -13,8 +13,17 @@ set "GH_UPDATE_QUIET=%~1"
 )
 # POWERSHELL START
 $ErrorActionPreference = 'Stop'
+function Get-ContentHash([string]$path) {
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $stream = [IO.File]::OpenRead($path)
+        try { return [Convert]::ToBase64String($sha.ComputeHash($stream)) }
+        finally { $stream.Dispose() }
+    } finally { $sha.Dispose() }
+}
+
 $root = Split-Path -LiteralPath $env:GH_UPDATE_FILE
-$url = 'https://codeload.github.com/cielthephantom2/gameheopo/zip/refs/heads/main'
+$url = 'https://codeload.github.com/cielthephantom2/gameheopo/zip/refs/heads/main?update=' + [DateTime]::UtcNow.Ticks
 $mutex = New-Object Threading.Mutex($false, 'Local\gameheopo_update')
 try { $locked = $mutex.WaitOne(0) } catch [Threading.AbandonedMutexException] { $locked = $true }
 if (!$locked) { Write-Host 'Mot ban cap nhat khac dang chay.'; exit 1 }
@@ -54,7 +63,7 @@ try {
         $backup = $null
         if ([IO.File]::Exists($target)) {
             if ($file.Length -eq (Get-Item -LiteralPath $target).Length -and
-                (Get-FileHash -LiteralPath $target).Hash -eq (Get-FileHash -LiteralPath $file.FullName).Hash) { continue }
+                (Get-ContentHash $target) -ceq (Get-ContentHash $file.FullName)) { continue }
             $backup = Join-Path $work ('backup-' + $changes.Count)
             [IO.File]::Replace($file.FullName, $target, $backup)
         } else {
