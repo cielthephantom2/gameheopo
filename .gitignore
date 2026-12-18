@@ -1,0 +1,9 @@
+/configs/
+/Plugins/*/config/
+/Plugins/*/configs/
+/Plugins/TMCore/
+/imgui.ini
+/tempFileLocations.dat
+/Plugins/LootValue/price_cache.json
+/Plugins/PlayerBuffBar/icon_download.log
+/Plugins/RunecraftHelper/expedition_planner_log.txt
