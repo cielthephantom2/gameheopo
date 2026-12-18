@@ -1,0 +1,47 @@
+{
+  "FetchedUtc": "2026-12-14T19:30:07.3515071Z",
+  "Leagues": [
+    {
+      "Name": "Conquerors of Wraeclast",
+      "Url": "conquerorsofwraeclast",
+      "DisplayName": "Conquerors of Wraeclast",
+      "Hardcore": false,
+      "Indexed": true
+    },
+    {
+      "Name": "HC Conquerors of Wraeclast",
+      "Url": "conquerorsofwraeclasthc",
+      "DisplayName": "HC Conquerors of Wraeclast",
+      "Hardcore": true,
+      "Indexed": false
+    },
+    {
+      "Name": "Standard",
+      "Url": "standard",
+      "DisplayName": "Standard",
+      "Hardcore": false,
+      "Indexed": false
+    },
+    {
+      "Name": "Hardcore",
+      "Url": "hardcore",
+      "DisplayName": "Hardcore",
+      "Hardcore": true,
+      "Indexed": false
+    },
+    {
+      "Name": "Early Access",
+      "Url": "earlyaccess",
+      "DisplayName": "Early Access",
+      "Hardcore": false,
+      "Indexed": false
+    },
+    {
+      "Name": "HC Early Access",
+      "Url": "earlyaccesshc",
+      "DisplayName": "HC Early Access",
+      "Hardcore": true,
+      "Indexed": false
+    }
+  ]
+}
