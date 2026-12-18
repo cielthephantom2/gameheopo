@@ -7,3 +7,7 @@
 /Plugins/LootValue/price_cache.json
 /Plugins/PlayerBuffBar/icon_download.log
 /Plugins/RunecraftHelper/expedition_planner_log.txt
+/Plugins/PreloadAlert/preloads.txt
+/Plugins/Radar/boss_arena_tgt_files.txt
+/Plugins/Radar/important_tgt_files.txt
+/Plugins/Radar/stairs_tgt_files.txt
