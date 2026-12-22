@@ -7,7 +7,7 @@
   "targets": {
     ".NETCoreApp,Version=v10.0": {},
     ".NETCoreApp,Version=v10.0/win-x64": {
-      "GameHelper/3.0.10": {
+      "GameHelper/3.0.11": {
         "dependencies": {
           "ClickableTransparentOverlay": "11.1.0",
           "Coroutine": "2.1.5",
@@ -194,7 +194,7 @@
     }
   },
   "libraries": {
-    "GameHelper/3.0.10": {
+    "GameHelper/3.0.11": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
