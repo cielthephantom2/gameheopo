@@ -1,0 +1,9 @@
+{
+  "name": "AtlasRecruits",
+  "version": "0.1.0",
+  "repository": "https://github.com/aPafPaf/AtlasRecruits",
+  "gameHelper": {
+    "min": "3.0.9"
+  },
+  "description": "Lists every Conquerors Recruitment Outpost on the Atlas with the recruitable unit, cost and power, with search and animated direction lines."
+}
