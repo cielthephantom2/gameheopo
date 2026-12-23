@@ -1,0 +1,11 @@
+{
+  "MarkerFontPx": 22,
+  "League": "Conquerors of Wraeclast",
+  "LeaguePinned": true,
+  "UseCustomLeague": false,
+  "CacheTtlMinutes": 60,
+  "LastSyncUtc": "2026-12-23T04:29:14.7454284Z",
+  "ColorMode": 1,
+  "OverlayXOffset": 0.0,
+  "DisplayCurrency": 2
+}
